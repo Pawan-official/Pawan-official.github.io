@@ -1,13 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pawan-Asati</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome – We'll Be Back Soon</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    overflow: hidden; display: flex; align-items: center; justify-content: center;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #fff;
+    background: linear-gradient(120deg, #4f46e5, #7c3aed, #0ea5e9, #4f46e5);
+    background-size: 300% 300%; animation: bg 14s ease infinite;
+  }
+  @keyframes bg { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+  /* floating blobs */
+  .blob { position: absolute; border-radius: 50%; filter: blur(50px); opacity: .35; background: #fff; animation: float 12s ease-in-out infinite; }
+  .b1 { width: 260px; height: 260px; top: -60px; left: -60px; }
+  .b2 { width: 320px; height: 320px; bottom: -100px; right: -80px; animation-delay: -4s; }
+  .b3 { width: 180px; height: 180px; top: 55%; left: 12%; animation-delay: -8s; }
+  @keyframes float { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(40px,-50px) scale(1.15); } }
+
+  .card {
+    position: relative; z-index: 1; text-align: center; max-width: 560px; width: calc(100% - 40px);
+    padding: 44px 28px; border-radius: 24px;
+    background: rgba(255,255,255,.14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,.3); box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    animation: rise 1s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(40px) scale(.96); } to { opacity: 1; transform: none; } }
+
+  .gears { height: 90px; margin-bottom: 10px; position: relative; }
+  .gears svg { position: absolute; fill: #fff; }
+  .g1 { width: 70px; height: 70px; left: calc(50% - 62px); top: 10px; animation: spin 6s linear infinite; }
+  .g2 { width: 50px; height: 50px; left: calc(50% + 2px); top: 0; animation: spin 4.2s linear infinite reverse; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .welcome { font-size: 15px; letter-spacing: 4px; text-transform: uppercase; opacity: 0; animation: fade 1s .5s forwards; }
+  h1 { font-size: clamp(28px, 6vw, 40px); margin: 10px 0 14px; opacity: 0; animation: fade 1s .9s forwards; }
+  .typing { min-height: 52px; font-size: 17px; line-height: 1.6; opacity: .95; }
+  .typing::after { content: "|"; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes fade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  .bar { height: 8px; margin: 26px auto 26px; max-width: 320px; background: rgba(255,255,255,.25); border-radius: 99px; overflow: hidden; opacity: 0; animation: fade 1s 1.4s forwards; }
+  .bar i { display: block; height: 100%; width: 40%; border-radius: 99px; background: #fff; animation: load 2.2s ease-in-out infinite; }
+  @keyframes load { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+
+  .btn {
+    display: inline-block; text-decoration: none; color: #4f46e5; background: #fff; font-weight: 700;
+    padding: 12px 28px; border-radius: 12px; opacity: 0; animation: fade 1s 1.8s forwards, pulse 2.4s 3s infinite;
+    transition: transform .2s;
+  }
+  .btn:hover { transform: translateY(-3px); }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,255,255,.6); } 50% { box-shadow: 0 0 0 14px rgba(255,255,255,0); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  }
+</style>
 </head>
 <body>
-     <div>
-        <h1>Thankyou For visiting the Page will be updated soon</h1>
-     </div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+  <main class="card">
+    <div class="gears" aria-hidden="true">
+      <svg class="g1" viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+      <svg class="g2" viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+    </div>
+
+    <p class="welcome">Welcome</p>
+    <h1>We're Updating Our Site</h1>
+    <p class="typing" id="typing" aria-live="polite"></p>
+
+    <div class="bar" aria-hidden="true"><i></i></div>
+
+    <!-- Change the email below to yours -->
+    <a class="btn" href="mailto:pawanasati10@gmail.com">Contact Developer</a>
+  </main>
+
+<script>
+  // Typewriter effect cycling through messages
+  var messages = [
+    "We're making things better for you.",
+    "We'll get back soon. Thank you for your patience!"
+  ];
+  var el = document.getElementById("typing");
+  var m = 0, i = 0, deleting = false;
+  function tick() {
+    var text = messages[m];
+    el.textContent = text.slice(0, i);
+    if (!deleting && i < text.length) { i++; setTimeout(tick, 55); }
+    else if (!deleting) { deleting = true; setTimeout(tick, 1800); }
+    else if (i > 0) { i--; setTimeout(tick, 25); }
+    else { deleting = false; m = (m + 1) % messages.length; setTimeout(tick, 400); }
+  }
+  setTimeout(tick, 1300);
+</script>
 </body>
 </html>
