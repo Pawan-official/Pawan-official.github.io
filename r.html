@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personnel File</title>
+  <link rel="stylesheet" href="./frontend/src/styles/base.css">
+  <link rel="stylesheet" href="./frontend/src/styles/room.css">
+  <link rel="stylesheet" href="./frontend/src/styles/panels.css">
+  <link rel="stylesheet" href="./frontend/src/styles/file.css">
+  <link rel="stylesheet" href="./frontend/src/styles/tablet.css">
+  <link rel="stylesheet" href="./frontend/src/styles/effects.css">
+</head>
+<body>
+
+  <!-- THE ROOM (built by Room.js) -->
+  <section class="room-scene" id="scene-room"></section>
+
+  <!-- VIEW: the file (opens on top of the room, built by Book.js) -->
+  <section class="scene" id="scene-file">
+    <div class="dropwrap" id="dropwrap">
+      <div class="stage" id="stage">
+        <div class="spread closed" id="spread"></div>
+      </div>
+    </div>
+
+    <div class="ctrl">
+      <button class="ghost" id="prev">&lsaquo; Previous page</button>
+      <span class="hint" id="hint"></span>
+      <button class="ghost" id="next">Next page &rsaquo;</button>
+    </div>
+    <div class="ctrl">
+      <button class="ghost" id="uv">UV light: off</button>
+      <button class="ghost" id="back-file">Back to room</button>
+    </div>
+  </section>
+
+  <!-- VIEWS: computer, bookshelf, certificates (built by Panels.js) -->
+  <div class="panel" id="panel"></div>
+
+  <!-- The phone (built by Tablet.js) and the UV darkness layer -->
+  <div class="tabletov" id="tabletov"></div>
+  <div class="uvmask" id="uvmask"></div>
+
+  <!-- If the room does not start, this message tells you what to do -->
+  <div id="errbox" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#3a1010;color:#ffd6d6;padding:14px 16px;border-radius:6px;font:14px/1.5 system-ui,sans-serif;text-align:left">
+    <b>The room did not start.</b> A file is probably missing or in the wrong folder.<br>
+    Press <b>F12</b>, open the <b>Console</b> tab and read the red message, then open the <b>Network</b> tab, refresh, and look for red <b>404</b> lines.<br>
+    Also make sure the <b>frontend/src</b> folder was uploaded with this file, and that you opened the page from a web address or Live Server (not by double-clicking).
+  </div>
+  <script>
+    function showErr() { document.getElementById('errbox').style.display = 'block'; }
+    window.addEventListener('error', showErr, true);
+    setTimeout(function () {
+      if (!document.getElementById('scene-room').classList.contains('on')) showErr();
+    }, 2500);
+  </script>
+
+  <script type="module" src="./frontend/src/main.js"></script>
+</body>
+</html>
