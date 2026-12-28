@@ -1,166 +1,176 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07070d">
-  <meta name="description" content="Pawan Asati is a CSE (Cyber Security) student at IIIT Kalyani. Explore his serverless dress rental billing app and play demos of his games.">
-  <title>Pawan Asati — CSE &amp; Cyber Security</title>
-  <link rel="icon" href="assets/orbit.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/orbit.webp" as="image">
-  <link rel="preload" href="assets/spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="dialogs.css">
-  <link rel="stylesheet" href="responsive.css">
-  <script defer src="links.js"></script>
-  <script defer src="site.js"></script>
-  <script defer src="sky.js"></script>
-  <script defer src="games.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Pawan Asati | Cyber-Security student and developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--space:#070b1f;--panel:#0f1533;--ice:#e8eeff;--dim:#9aa6cc;--sun:#ffb454;--ion:#5ee6d0;--neb:#5b4bd6;--line:#2a3366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 80% 0,#1c1856 0,transparent 55%),var(--space);color:var(--ice);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+a{color:var(--ion)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+h1,h2,h3{font-family:Michroma,sans-serif;font-weight:400;line-height:1.3}
+h1{font-size:clamp(2rem,5.5vw,3.6rem)}
+h2{font-size:1.5rem;margin-bottom:28px}
+h3{font-size:1.05rem;margin-bottom:10px}
+nav,section,footer{max-width:1100px;margin:auto;padding-left:22px;padding-right:22px}
+nav{display:flex;gap:20px;justify-content:flex-end;padding-top:22px}
+nav a{color:var(--dim);text-decoration:none}
+nav a:hover{color:var(--ice)}
+section{padding-top:80px;padding-bottom:40px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;min-height:85vh;padding-top:30px}
+.hero p{color:var(--dim);margin:20px 0 28px;max-width:34em}
+.btn{display:inline-block;padding:12px 22px;border-radius:40px;background:var(--sun);color:#1b1004;text-decoration:none;font-weight:600;margin:0 10px 10px 0}
+.btn.alt{background:none;color:var(--ice);border:1px solid var(--line)}
+.system{position:relative;width:100%;max-width:500px;aspect-ratio:1;margin:auto}
+.ring{position:absolute;border:1px solid var(--line);border-radius:50%;transform:translate(-50%,-50%);left:50%;top:50%;transition:border-color .3s}
+.ring.on{border-color:var(--ion)}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:17%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 35%,#ffe2ae,var(--sun) 55%,#d96a2b);box-shadow:0 0 50px #ffb45488;color:#1b1004;font-family:Michroma}
+.planet{position:absolute;transform:translate(-50%,-50%);background:var(--panel);border:1px solid var(--neb);color:var(--ice);border-radius:30px;padding:3px 11px;font:600 clamp(11px,2.6vw,14px) Figtree,sans-serif;white-space:nowrap;cursor:pointer}
+.planet.on{background:var(--ion);color:#04221d;border-color:var(--ion)}
+.info{grid-column:2;text-align:center;color:var(--dim);min-height:3.4em}
+.mission{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px}
+.big{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center;margin-bottom:20px;overflow:hidden}
+.saturn{width:110px;height:110px;border-radius:50%;margin:30px auto;position:relative;background:linear-gradient(160deg,#9d8cff,var(--neb) 50%,#1c1856)}
+.saturn::after{content:"";position:absolute;inset:36px -48px;border:5px solid var(--sun);border-radius:50%;transform:rotate(-18deg);border-top-color:transparent}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mission p{color:var(--dim)}
+.log{border-left:1px solid var(--line);padding-left:24px;max-width:640px}
+.log p{margin-bottom:22px;color:var(--dim)}
+.log strong{display:block;color:var(--ice)}
+footer{padding-top:60px;padding-bottom:40px;color:var(--dim)}
+@media(max-width:860px){.hero,.big,.pair{grid-template-columns:1fr}.info{grid-column:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C13.5 9 15 10.5 24 12 15 13.5 13.5 15 12 24 10.5 15 9 13.5 0 12 9 10.5 10.5 9 12 0Z"/></symbol>
-    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
-    <symbol id="map" viewBox="0 0 24 24"><circle cx="4" cy="15.5" r="2.1"/><circle cx="10.2" cy="5" r="2.1"/><circle cx="20" cy="8" r="2.1"/><circle cx="15" cy="19" r="2.1"/><path d="m5 13.5 4-6.6m3.3-1.3 5.5 1.7M6 16.2l6.9 2.2M16 17l3.1-7"/></symbol>
-    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5.5v13M16 5.5v13" stroke-width="3.5"/></symbol>
-    <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
-    <symbol id="game" viewBox="0 0 24 24"><path d="M7 5h10c2.2 0 3 2 3.6 4l1.6 7c.7 3.6-2.2 4.4-4.2 2.3L15.6 16H8.4L6 18.3C4 20.4 1.1 19.6 1.8 16l1.6-7C4 7 4.8 5 7 5Z"/><path d="M6 11h4m-2-2v4m7-1h.2m2.2-2h.2" stroke-width="2"/></symbol>
-    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
-    <symbol id="menu-icon" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
-  </svg>
-  <a href="#projects" class="skip">Skip to projects</a>
-  <main>
-    <section id="home" class="hero" aria-labelledby="title">
-      <div class="scenery" aria-hidden="true"></div>
-      <canvas id="sky" aria-hidden="true"></canvas>
-      <header class="top container">
-        <a href="#home" class="brand" aria-label="Pawan Asati home"><img src="assets/orbit.svg" width="45" height="45" alt="">Pawan<span>.</span></a>
-        <nav id="nav" aria-label="Main">
-          <a href="#home" class="active">Home</a>
-          <a href="#projects">Projects</a>
-          <a href="#about">About</a>
-          <a href="#contact" hidden data-contact>Contact</a>
-        </nav>
-        <a href="#opportunities" class="availability"><i></i>Open to work</a>
-        <button type="button" class="circle menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="icon"><use href="#menu-icon"/></svg></button>
-      </header>
-      <div class="intro container">
-        <p class="label hello"><svg class="icon"><use href="#star"/></svg>Hello, I'm</p>
-        <h1 id="title">Pawan <span>Asati</span></h1>
-        <p class="subhead">A Computer Science &amp; Engineering student specializing in <strong>Cyber Security</strong> at <strong>IIIT Kalyani</strong>.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#projects"><svg class="icon"><use href="#grid"/></svg>View projects</a>
-          <button class="button secondary" type="button" data-open="chart"><svg class="icon"><use href="#map"/></svg>Star map</button>
-        </div>
-      </div>
-      <div class="hero-edge container">
-        <a class="scroll" href="#projects"><span class="mouse"></span>Scroll to explore</a>
-        <button id="motion" type="button" aria-label="Pause motion">
-          <span class="motion-state"></span>
-          <span class="circle"><svg class="icon playing"><use href="#pause"/></svg><svg class="icon paused"><use href="#play"/></svg></span>
-        </button>
-      </div>
-    </section>
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
 
-    <section class="projects container region" id="projects" aria-labelledby="work-title">
-      <p class="label"><svg class="icon"><use href="#star"/></svg>My work</p>
-      <h2 id="work-title">Selected projects</h2>
-      <div class="cards">
-        <article class="card">
-          <img src="assets/dress.webp" width="1600" height="900" loading="lazy" alt="A violet dress floating in space">
-          <div class="info">
-            <p class="category">Serverless web app</p>
-            <h3>Dress Shop Manager</h3>
-            <p>I built and manage a billing app for a dress rental shop, using Cloudflare and GitHub for storage and deployment.</p>
-            <button class="text-button" type="button" data-open="billing"><svg class="icon"><use href="#globe"/></svg>View project</button>
-          </div>
-        </article>
-        <article class="card mint">
-          <img src="assets/snake.webp" width="1600" height="900" loading="lazy" alt="A glowing green snake made of cubes">
-          <div class="info">
-            <p class="category">Command-line game</p>
-            <h3>CLI Snake</h3>
-            <p>My take on Snake runs in the terminal. Steer through a grid, collect food and leave enough room for your growing tail.</p>
-            <button class="text-button" type="button" data-open="snake" aria-label="Play CLI Snake demo"><svg class="icon"><use href="#game"/></svg>Play demo</button>
-          </div>
-        </article>
-        <article class="card amber">
-          <img src="assets/tic.webp" width="1600" height="900" loading="lazy" alt="Orange and ivory tic-tac-toe pieces in orbit">
-          <div class="info">
-            <p class="category">Strategy game</p>
-            <h3>Tic-Tac-Toe</h3>
-            <p>A small game about taking turns and spotting patterns. Try to line up three marks before your opponent does.</p>
-            <button class="text-button" type="button" data-open="tic" aria-label="Play Tic-Tac-Toe demo"><svg class="icon"><use href="#game"/></svg>Play demo</button>
-          </div>
-        </article>
-      </div>
-    </section>
+<section class="hero">
+  <div>
+    <h1>Pawan Asati</h1>
+    <p>B.Tech CSE (Cyber-Security) student at IIIT Kalyani. I build things for the terminal and the web, and I want to make software that improves healthcare.</p>
+    <a class="btn" href="#projects">See my projects</a><a class="btn alt" href="#contact">Contact me</a>
+  </div>
+  <div class="system" id="system"><div class="core">PA</div></div>
+  <div class="info" id="info" aria-live="polite">These are my skills in orbit. Tap a planet to learn about it.</div>
+</section>
 
-    <section class="about container region" id="about" aria-labelledby="about-title">
-      <div class="portrait"><img loading="lazy" width="800" height="1000" src="assets/astronaut.webp" alt="A space explorer with a violet planet reflected in the visor"></div>
-      <div class="bio">
-        <p class="label"><svg class="icon"><use href="#star"/></svg>About me</p>
-        <h2 id="about-title">Hi, I’m Pawan.</h2>
-        <p>I study Computer Science and Engineering at IIIT Kalyani, with a specialization in Cyber Security.</p>
-        <p>I like building things people can use. For a dress rental shop, that meant creating a serverless billing app and staying on to manage it. For my games, it meant figuring out how a few simple rules could make a grid fun to play on.</p>
-        <div id="opportunities" tabindex="-1">
-          <h3><i></i>Open to opportunities</h3>
-          <p>I’m looking for internships and full-time roles. I’m also available for freelance projects and collaborations.</p>
-        </div>
-        <div id="contact" data-contact hidden>
-          <h3>Get in touch</h3>
-          <div id="profiles"></div>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer class="container">
-    <a class="brand" href="#home" aria-label="Pawan Asati home"><img src="assets/orbit.svg" width="36" height="36" alt="">Pawan<span>.</span></a>
-    <button class="text-button" type="button" data-open="chart"><svg class="icon"><use href="#map"/></svg>Star map</button>
-    <a class="back" href="#home">Back to top</a>
-  </footer>
-
-  <dialog id="chart" aria-labelledby="map-title" class="map-dialog">
-    <button class="circle close" aria-label="Close star map" autofocus><svg class="icon"><use href="#close"/></svg></button>
-    <p class="label">Explore</p><h2 id="map-title">Star map</h2>
-    <p>Choose a star to visit a project or section.</p>
-    <div class="constellation">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M14 40 43 16 80 29 68 73 30 84 14 40 M43 16 68 73"/></svg>
-      <a href="#home" style="--x:14%;--y:40%"><span>Home</span></a>
-      <button data-open="billing" style="--x:43%;--y:16%"><span>Dress Shop Manager</span></button>
-      <button data-open="snake" style="--x:80%;--y:29%;--tint:#86fdd5"><span>CLI Snake</span></button>
-      <button data-open="tic" style="--x:68%;--y:73%;--tint:#ffc48e"><span>Tic-Tac-Toe</span></button>
-      <a href="#about" style="--x:30%;--y:84%"><span>About me</span></a>
+<section id="projects">
+  <h2>Projects</h2>
+  <article class="mission big">
+    <div>
+      <h3>Billing software for a dress rental shop</h3>
+      <p>A web app that handles billing for a shop that rents out dresses. Built and deployed with GitHub and Cloudflare.</p>
+      <p style="margin-top:20px"><a class="btn" href="https://pawanasati.me/Billing_Software/" target="_blank" rel="noopener">Open the app</a></p>
     </div>
-  </dialog>
-  <dialog id="billing" aria-labelledby="billing-title">
-    <button class="circle close" aria-label="Close project" autofocus><svg class="icon"><use href="#close"/></svg></button>
-    <p class="label">Serverless web app</p>
-    <h2 id="billing-title">Dress Shop Manager</h2>
-    <p>I created this app to handle billing for a dress rental shop. I also manage the application, including data storage and web deployment.</p>
-    <dl><div><dt>My role</dt><dd>Creator and manager</dd></div><div><dt>Tools</dt><dd>Cloudflare and GitHub</dd></div></dl>
-    <a class="button primary" target="_blank" rel="noopener noreferrer" href="https://pawanasati.me/Billing_Software/"><svg class="icon"><use href="#globe"/></svg>Open login page</a>
-    <p class="note">Access requires a shop account.</p>
-  </dialog>
+    <div class="saturn" aria-hidden="true"></div>
+  </article>
+  <div class="pair">
+    <article class="mission"><h3>CLI Tic-Tac-Toe</h3><p>The classic two-mark strategy game, played entirely in the terminal.</p></article>
+    <article class="mission"><h3>Snake Game</h3><p>Steer the snake, eat, grow, and avoid running into trouble.</p></article>
+  </div>
+</section>
 
-  <dialog id="snake" aria-labelledby="snake-title" class="game-dialog">
-    <button class="circle close" aria-label="Close Snake" autofocus><svg class="icon"><use href="#close"/></svg></button>
-    <p class="label">Browser demo</p>
-    <h2 id="snake-title">CLI Snake</h2>
-    <p class="note">Use the arrow keys, WASD or swipe to steer. Collect the pink squares and avoid the walls and your tail.</p>
-    <div class="game-state"><span id="snake-state" aria-live="polite">Ready</span><span id="score">Score 0</span></div>
-    <canvas width="400" height="400" id="board" aria-label="Snake game board"></canvas>
-    <div class="game-controls"><button id="snake-play" class="button primary">Start game</button><button class="button secondary" id="restart">Reset</button></div>
-  </dialog>
-  <dialog id="tic" aria-labelledby="tic-title" class="game-dialog">
-    <button class="circle close" aria-label="Close Tic-Tac-Toe" autofocus><svg class="icon"><use href="#close"/></svg></button>
-    <p class="label">Browser demo</p>
-    <h2 id="tic-title">Tic-Tac-Toe</h2>
-    <div class="game-controls modes"><button id="solo" aria-pressed="true">Vs computer</button><button id="duo" aria-pressed="false">Two players</button></div>
-    <p id="tic-state" class="game-state" aria-live="polite">Your turn · X</p>
-    <div id="squares" role="group" aria-label="Tic-Tac-Toe grid"></div>
-    <button class="button secondary" id="again">New game</button>
-  </dialog>
+<section id="journey">
+  <h2>Journey</h2>
+  <div class="log">
+    <p><strong>B.Tech in CSE (Cyber-Security)</strong>IIIT Kalyani, 2025 to 2029</p>
+    <p><strong>Currently learning</strong>Maven and Spring, to build stronger Java back ends.</p>
+    <p><strong>Next destination</strong>Contributing to software that helps healthcare systems work better.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Have a project, an internship or an idea? Send me a signal.</p>
+  <p id="links" style="margin-top:22px">Contact links coming soon.</p>
+</section>
+<footer>© <span id="year"></span> Pawan Asati</footer>
+
+<script>
+// 1. ADD YOUR DETAILS HERE (empty ones stay hidden)
+const me = { email: "", github: "", linkedin: "" };
+
+const out = [];
+if (me.email) out.push(["Email me", "mailto:" + me.email]);
+if (me.github) out.push(["GitHub", me.github]);
+if (me.linkedin) out.push(["LinkedIn", me.linkedin]);
+if (out.length) document.getElementById("links").innerHTML =
+  out.map(([t,u]) => `<a class="btn alt" href="${u}">${t}</a>`).join("");
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// 2. Skill solar system: [radius %, speed, [[name, note]]]
+const orbits = [
+  [15, .22, [["Python","One of my main languages."],["Java","One of my main languages."]]],
+  [25, -.15, [["HTML","The structure of my web pages."],["CSS","Styling and layout."],["JS","Makes my pages interactive."]]],
+  [34, .1, [["Git","Version control."],["GitHub","Where my code lives."],["React","I know a little and I’m growing it."]]],
+  [43, -.07, [["Maven","Learning it now."],["Spring","Learning it now."]]]
+];
+const sys = document.getElementById("system"), info = document.getElementById("info");
+const planets = [];
+orbits.forEach(([r, speed, list], i) => {
+  const ring = document.createElement("div");
+  ring.className = "ring";
+  ring.style.width = ring.style.height = r * 2 + "%";
+  sys.prepend(ring);
+  list.forEach(([name, note], j) => {
+    const b = document.createElement("button");
+    b.className = "planet";
+    b.textContent = name;
+    const p = { b, ring, r, speed, a: j / list.length * 6.283 + i };
+    b.onclick = b.onfocus = () => {
+      planets.forEach(q => { q.b.classList.remove("on"); q.ring.classList.remove("on"); });
+      b.classList.add("on"); ring.classList.add("on");
+      info.textContent = name + ": " + note;
+    };
+    sys.append(b);
+    planets.push(p);
+  });
+});
+
+// 3. Stars, with a warp burst when you use a link
+const cv = document.getElementById("sky"), c = cv.getContext("2d");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W, H, warp = 0, hover = false, last = performance.now();
+const stars = Array.from({length: 220}, () => ({x: Math.random(), y: Math.random(), z: Math.random() + .2}));
+function resize(){ W = cv.width = innerWidth; H = cv.height = innerHeight; draw(); }
+function draw(){
+  c.clearRect(0, 0, W, H);
+  stars.forEach(s => {
+    c.fillStyle = `rgba(232,238,255,${s.z * .7})`;
+    const x = s.x * W, y = ((s.y * H - scrollY * s.z * .15) % H + H) % H;
+    c.fillRect(x, y, s.z * 1.6, s.z * 1.6 + warp * s.z * 45);
+  });
+}
+function place(){
+  planets.forEach(p => {
+    p.b.style.left = 50 + p.r * Math.cos(p.a) + "%";
+    p.b.style.top = 50 + p.r * Math.sin(p.a) + "%";
+  });
+}
+function tick(now){
+  const dt = Math.min((now - last) / 1000, .05); last = now;
+  if (!hover) planets.forEach(p => p.a += p.speed * dt);
+  stars.forEach(s => s.y = (s.y + s.z * (.004 + warp * .6) * dt) % 1);
+  warp = Math.max(0, warp - dt * 1.4);
+  place(); draw(); requestAnimationFrame(tick);
+}
+sys.onpointerenter = () => hover = true;
+sys.onpointerleave = () => hover = false;
+addEventListener("resize", resize);
+resize(); place();
+if (still) addEventListener("scroll", draw);
+else {
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => warp = 1));
+  requestAnimationFrame(tick);
+}
+</script>
 </body>
 </html>
